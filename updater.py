@@ -35,8 +35,8 @@ TRANSLATIONS = {
         "col_name": "Name", "col_current": "Current", "col_available": "Available",
         "col_source": "Source", "col_version": "Version", "col_update": "Update",
         "status_ready": "Ready", "status_checking": "Checking…",
-        "status_no_updates": "No updates available ✓",
-        "status_all_updated": "🎉  All programs are up to date",
+        "status_no_updates": "No updates available",
+        "status_all_updated": "All programs are up to date",
         "status_found_updates": "Found updates: {n}",
         "status_total_programs": "Total programs: {n}",
         "status_empty_list": "List is empty",
@@ -44,8 +44,8 @@ TRANSLATIONS = {
         "status_updating_all": "Updating all packages…",
         "status_updating_package": "Updating {i}/{n}: {name}…",
         "status_error": "Error: {msg}",
-        "status_app_available": "⬆ Install v{version}",
-        "status_app_latest": "v{version} ✓",
+        "status_app_available": "Update to v{version}",
+        "status_app_latest": "v{version}",
         "dlg_confirm": "Confirmation", "dlg_done": "Done",
         "dlg_errors": "Errors", "dlg_error": "Error", "dlg_info": "Info",
         "dlg_confirm_update_all": "Update all packages ({n})?",
@@ -78,8 +78,8 @@ TRANSLATIONS = {
         "col_name": "Назва", "col_current": "Поточна", "col_available": "Доступна",
         "col_source": "Джерело", "col_version": "Версія", "col_update": "Оновлення",
         "status_ready": "Готово", "status_checking": "Перевірка…",
-        "status_no_updates": "Оновлень немає ✓",
-        "status_all_updated": "🎉  Усі програми оновлено",
+        "status_no_updates": "Оновлень немає",
+        "status_all_updated": "Усі програми оновлено",
         "status_found_updates": "Знайдено оновлень: {n}",
         "status_total_programs": "Усього програм: {n}",
         "status_empty_list": "Список порожній",
@@ -87,8 +87,8 @@ TRANSLATIONS = {
         "status_updating_all": "Оновлення всіх пакетів…",
         "status_updating_package": "Оновлення {i}/{n}: {name}…",
         "status_error": "Помилка: {msg}",
-        "status_app_available": "⬆ Встановити v{version}",
-        "status_app_latest": "v{version} ✓",
+        "status_app_available": "Оновити до v{version}",
+        "status_app_latest": "v{version}",
         "dlg_confirm": "Підтвердження", "dlg_done": "Готово",
         "dlg_errors": "Помилки", "dlg_error": "Помилка", "dlg_info": "Інформація",
         "dlg_confirm_update_all": "Оновити всі пакети ({n})?",
@@ -121,8 +121,8 @@ TRANSLATIONS = {
         "col_name": "Name", "col_current": "Aktuell", "col_available": "Verfügbar",
         "col_source": "Quelle", "col_version": "Version", "col_update": "Update",
         "status_ready": "Bereit", "status_checking": "Prüfe…",
-        "status_no_updates": "Keine Updates verfügbar ✓",
-        "status_all_updated": "🎉  Alle Programme sind aktuell",
+        "status_no_updates": "Keine Updates verfügbar",
+        "status_all_updated": "Alle Programme sind aktuell",
         "status_found_updates": "Gefundene Updates: {n}",
         "status_total_programs": "Programme insgesamt: {n}",
         "status_empty_list": "Liste ist leer",
@@ -130,8 +130,8 @@ TRANSLATIONS = {
         "status_updating_all": "Aktualisiere alle Pakete…",
         "status_updating_package": "Aktualisiere {i}/{n}: {name}…",
         "status_error": "Fehler: {msg}",
-        "status_app_available": "⬆ v{version} installieren",
-        "status_app_latest": "v{version} ✓",
+        "status_app_available": "Auf v{version} aktualisieren",
+        "status_app_latest": "v{version}",
         "dlg_confirm": "Bestätigung", "dlg_done": "Fertig",
         "dlg_errors": "Fehler", "dlg_error": "Fehler", "dlg_info": "Info",
         "dlg_confirm_update_all": "Alle Pakete ({n}) aktualisieren?",
@@ -164,8 +164,8 @@ TRANSLATIONS = {
         "col_name": "Nombre", "col_current": "Actual", "col_available": "Disponible",
         "col_source": "Origen", "col_version": "Versión", "col_update": "Actualización",
         "status_ready": "Listo", "status_checking": "Comprobando…",
-        "status_no_updates": "No hay actualizaciones ✓",
-        "status_all_updated": "🎉  Todos los programas están actualizados",
+        "status_no_updates": "No hay actualizaciones disponibles",
+        "status_all_updated": "Todos los programas están actualizados",
         "status_found_updates": "Actualizaciones encontradas: {n}",
         "status_total_programs": "Total de programas: {n}",
         "status_empty_list": "La lista está vacía",
@@ -173,8 +173,8 @@ TRANSLATIONS = {
         "status_updating_all": "Actualizando todos los paquetes…",
         "status_updating_package": "Actualizando {i}/{n}: {name}…",
         "status_error": "Error: {msg}",
-        "status_app_available": "⬆ Instalar v{version}",
-        "status_app_latest": "v{version} ✓",
+        "status_app_available": "Actualizar a v{version}",
+        "status_app_latest": "v{version}",
         "dlg_confirm": "Confirmación", "dlg_done": "Hecho",
         "dlg_errors": "Errores", "dlg_error": "Error", "dlg_info": "Información",
         "dlg_confirm_update_all": "¿Actualizar todos los paquetes ({n})?",
@@ -207,8 +207,8 @@ TRANSLATIONS = {
         "col_name": "Nom", "col_current": "Actuelle", "col_available": "Disponible",
         "col_source": "Source", "col_version": "Version", "col_update": "Mise à jour",
         "status_ready": "Prêt", "status_checking": "Vérification…",
-        "status_no_updates": "Aucune mise à jour disponible ✓",
-        "status_all_updated": "🎉  Tous les programmes sont à jour",
+        "status_no_updates": "Aucune mise à jour disponible",
+        "status_all_updated": "Tous les programmes sont à jour",
         "status_found_updates": "Mises à jour trouvées : {n}",
         "status_total_programs": "Total des programmes : {n}",
         "status_empty_list": "La liste est vide",
@@ -216,8 +216,8 @@ TRANSLATIONS = {
         "status_updating_all": "Mise à jour de tous les paquets…",
         "status_updating_package": "Mise à jour {i}/{n} : {name}…",
         "status_error": "Erreur : {msg}",
-        "status_app_available": "⬆ Installer v{version}",
-        "status_app_latest": "v{version} ✓",
+        "status_app_available": "Mettre à jour v{version}",
+        "status_app_latest": "v{version}",
         "dlg_confirm": "Confirmation", "dlg_done": "Terminé",
         "dlg_errors": "Erreurs", "dlg_error": "Erreur", "dlg_info": "Info",
         "dlg_confirm_update_all": "Mettre à jour tous les paquets ({n}) ?",
@@ -249,10 +249,6 @@ LANGUAGE_NAMES = {
 
 # ---------------------------------------------------------------------------
 # Theme-aware colors (light, dark)
-#
-# ACCENT_TEXT is always white — used on top of the accent (blue) background.
-# This is what was missing before: primary buttons and the active tab
-# inherited TEXT (dark in light theme) and became unreadable on blue.
 # ---------------------------------------------------------------------------
 ACCENT = ("#2563eb", "#3b82f6")
 ACCENT_HOVER = ("#1d4ed8", "#2563eb")
@@ -274,7 +270,6 @@ SCROLLBAR = ("#d1d5db", "#333333")
 SCROLLBAR_HOVER = ("#9ca3af", "#444444")
 CHECKBOX_BORDER = ("#9ca3af", "#555555")
 
-# Tabs: neutral "chip" look, no blue background — text stays readable.
 TABVIEW_BG = ("#e5e7eb", "#1f1f1f")
 TABVIEW_SELECTED = ("#ffffff", "#3a3a3a")
 TABVIEW_SELECTED_HOVER = ("#f9fafb", "#444444")
@@ -457,35 +452,60 @@ def is_newer(latest, current):
 def perform_self_update(download_url):
     if not getattr(sys, "frozen", False):
         raise RuntimeError("NOT_FROZEN")
+
     current_exe = sys.executable
+    current_pid = os.getpid()
     tmp = tempfile.gettempdir()
     new_exe = os.path.join(tmp, "UpdateLab_new.exe")
-    batch = os.path.join(tmp, "updatelab_swap.bat")
+    ps1_script = os.path.join(tmp, "updatelab_swap.ps1")
 
     urllib.request.urlretrieve(download_url, new_exe)
     if not os.path.exists(new_exe) or os.path.getsize(new_exe) < 100_000:
         raise RuntimeError("BAD_DOWNLOAD")
 
-    batch_text = (
-        "@echo off\r\n"
-        "timeout /t 2 /nobreak >nul\r\n"
-        ":retry\r\n"
-        'move "%~1" "%~1.old" 2>nul\r\n'
-        'if exist "%~1" (\r\n'
-        "    timeout /t 1 /nobreak >nul\r\n"
-        "    goto retry\r\n"
-        ")\r\n"
-        'move "%~2" "%~1"\r\n'
-        'start "" "%~1"\r\n'
-        'del "%~1.old" 2>nul\r\n'
-        'del "%~f0"\r\n'
+    cur_ps = current_exe.replace("'", "''")
+    new_ps = new_exe.replace("'", "''")
+
+    ps_script = (
+        '$ErrorActionPreference = "SilentlyContinue"\n'
+        f"$target = '{cur_ps}'\n"
+        f"$new = '{new_ps}'\n"
+        f"$targetPid = {current_pid}\n"
+        "\n"
+        "for ($i = 0; $i -lt 60; $i++) {\n"
+        "    $p = Get-Process -Id $targetPid -ErrorAction SilentlyContinue\n"
+        "    if (-not $p) { break }\n"
+        "    Start-Sleep -Milliseconds 500\n"
+        "}\n"
+        "\n"
+        "Start-Sleep -Milliseconds 400\n"
+        "\n"
+        "$backup = \"$target.old\"\n"
+        "Remove-Item -Path $backup -Force -ErrorAction SilentlyContinue\n"
+        "for ($i = 0; $i -lt 30; $i++) {\n"
+        "    try {\n"
+        "        Move-Item -Path $target -Destination $backup -Force -ErrorAction Stop\n"
+        "        Move-Item -Path $new -Destination $target -Force -ErrorAction Stop\n"
+        "        Remove-Item -Path $backup -Force -ErrorAction SilentlyContinue\n"
+        "        Start-Process -FilePath $target\n"
+        "        break\n"
+        "    } catch {\n"
+        "        Start-Sleep -Milliseconds 500\n"
+        "    }\n"
+        "}\n"
+        "\n"
+        "Remove-Item -Path $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue\n"
     )
-    with open(batch, "w", encoding="ascii") as f:
-        f.write(batch_text)
+
+    with open(ps1_script, "w", encoding="utf-8-sig") as f:
+        f.write(ps_script)
 
     subprocess.Popen(
-        ["cmd", "/c", batch, current_exe, new_exe],
-        creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
+        ["powershell", "-NoProfile", "-NonInteractive",
+         "-ExecutionPolicy", "Bypass", "-File", ps1_script],
+        creationflags=(subprocess.DETACHED_PROCESS
+                       | subprocess.CREATE_NO_WINDOW
+                       | subprocess.CREATE_NEW_PROCESS_GROUP),
         close_fds=True, stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
@@ -532,7 +552,7 @@ class AllRow(ctk.CTkFrame):
                      width=100, font=("Segoe UI", 12)
                      ).grid(row=0, column=2, padx=4, pady=8)
         if pkg.available:
-            ctk.CTkLabel(self, text=f"→ {pkg.available}", text_color=ACCENT, anchor="center",
+            ctk.CTkLabel(self, text=pkg.available, text_color=ACCENT, anchor="center",
                          width=100, font=("Segoe UI", 12, "bold")
                          ).grid(row=0, column=3, padx=4, pady=8)
         else:
@@ -731,7 +751,6 @@ class App(ctk.CTk):
         toolbar = ctk.CTkFrame(self, fg_color="transparent")
         toolbar.pack(fill="x", padx=20, pady=(12, 8))
 
-        # Primary action button — white text on blue, always readable.
         self.btn_refresh = ctk.CTkButton(
             toolbar, text=self.T["btn_check"], command=self.refresh_current,
             fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ACCENT_TEXT,
@@ -739,7 +758,6 @@ class App(ctk.CTk):
         )
         self.btn_refresh.pack(side="left", padx=(0, 8))
 
-        # Secondary buttons — neutral background, adaptive text color.
         self.btn_all_update = ctk.CTkButton(
             toolbar, text=self.T["btn_update_all"], command=self.update_all,
             fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
@@ -756,7 +774,6 @@ class App(ctk.CTk):
         )
         self.btn_sel_update.pack(side="left")
 
-        # Tabs — neutral "chip" style, no blue selected state.
         self.tabview = ctk.CTkTabview(
             self, fg_color="transparent",
             segmented_button_fg_color=TABVIEW_BG,
@@ -784,7 +801,7 @@ class App(ctk.CTk):
         self.btn_app_update = ctk.CTkButton(
             bottom, text=f"v{APP_VERSION}", command=self._on_app_update_click,
             fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
-            text_color=BTN_SECONDARY_TEXT, height=28, width=160, corner_radius=8,
+            text_color=BTN_SECONDARY_TEXT, height=28, width=200, corner_radius=8,
             font=("Segoe UI", 12),
         )
         self.btn_app_update.pack(side="right")
