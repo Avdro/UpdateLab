@@ -1,0 +1,74 @@
+name: Build UpdateLab
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP_VERSION: "0.1.0"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps
+        run: pip install pyinstaller customtkinter
+
+      - name: Create build info
+        shell: pwsh
+        run: |
+          $info = @{
+            version = $env:APP_VERSION
+            repo    = "${{ github.repository }}"
+          }
+          $info | ConvertTo-Json | Out-File -Encoding UTF8 build_info.json
+          Get-Content build_info.json
+
+      - name: Build portable EXE
+        run: pyinstaller --onefile --windowed --name UpdateLab --add-data "build_info.json;." --collect-all customtkinter updater.py
+
+      - name: Prepare portable dir
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\portable | Out-Null
+          Move-Item dist\UpdateLab.exe dist\portable\UpdateLab.exe -Force
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+          Get-ChildItem dist\*.exe
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: UpdateLab-Build
+          path: |
+            dist/portable/UpdateLab.exe
+            dist/UpdateLab_Setup_*.exe
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}
+          name: UpdateLab v${{ env.APP_VERSION }}
+          make_latest: true
+          files: |
+            dist/portable/UpdateLab.exe
+            dist/UpdateLab_Setup_*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
