@@ -2,7 +2,7 @@
 
 A simple, modern update manager for Windows powered by `winget`. View available updates, install them with one click, and browse all programs on your system — in a clean, cross-theme UI.
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.1.4-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey)
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 
