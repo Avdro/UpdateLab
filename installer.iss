@@ -1,5 +1,5 @@
 #define MyAppName "UpdateLab"
-#define MyAppVersion "0.1.1"
+#define MyAppVersion "0.1.2"
 #define MyAppPublisher "UpdateLab"
 #define MyAppExeName "UpdateLab.exe"
 
