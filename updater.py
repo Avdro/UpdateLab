@@ -247,20 +247,38 @@ LANGUAGE_NAMES = {
     "fr": "Français",
 }
 
+# ---------------------------------------------------------------------------
 # Theme-aware colors (light, dark)
-ACCENT = ("#1f6aa5", "#1f6aa5")
-ACCENT_HOVER = ("#144870", "#144870")
-BG = ("#f5f5f5", "#1a1a1a")
+#
+# ACCENT_TEXT is always white — used on top of the accent (blue) background.
+# This is what was missing before: primary buttons and the active tab
+# inherited TEXT (dark in light theme) and became unreadable on blue.
+# ---------------------------------------------------------------------------
+ACCENT = ("#2563eb", "#3b82f6")
+ACCENT_HOVER = ("#1d4ed8", "#2563eb")
+ACCENT_TEXT = ("#ffffff", "#ffffff")
+
+BTN_SECONDARY = ("#e5e7eb", "#2b2b2b")
+BTN_SECONDARY_HOVER = ("#d1d5db", "#3a3a3a")
+BTN_SECONDARY_TEXT = ("#111827", "#e0e0e0")
+
+BG = ("#f3f4f6", "#1a1a1a")
 BG_ROW = ("#ffffff", "#242424")
-BG_ROW_ALT = ("#f0f0f0", "#2a2a2a")
-TEXT = ("#1a1a1a", "#e0e0e0")
-TEXT_MUTED = ("#666666", "#888888")
-SEPARATOR = ("#d0d0d0", "#333333")
-BTN_SECONDARY = ("#e0e0e0", "#2b2b2b")
-BTN_SECONDARY_HOVER = ("#d0d0d0", "#3a3a3a")
-SCROLLBAR = ("#c0c0c0", "#333333")
-SCROLLBAR_HOVER = ("#a0a0a0", "#444444")
-CHECKBOX_BORDER = ("#999999", "#555555")
+BG_ROW_ALT = ("#f9fafb", "#2a2a2a")
+
+TEXT = ("#111827", "#e0e0e0")
+TEXT_MUTED = ("#6b7280", "#888888")
+
+SEPARATOR = ("#e5e7eb", "#333333")
+SCROLLBAR = ("#d1d5db", "#333333")
+SCROLLBAR_HOVER = ("#9ca3af", "#444444")
+CHECKBOX_BORDER = ("#9ca3af", "#555555")
+
+# Tabs: neutral "chip" look, no blue background — text stays readable.
+TABVIEW_BG = ("#e5e7eb", "#1f1f1f")
+TABVIEW_SELECTED = ("#ffffff", "#3a3a3a")
+TABVIEW_SELECTED_HOVER = ("#f9fafb", "#444444")
+TABVIEW_UNSELECTED_HOVER = ("#d1d5db", "#2a2a2a")
 
 
 def _build_info():
@@ -371,7 +389,7 @@ def check_updates():
         if not s:
             continue
         low = s.lower()
-        if "доступны обновления" in low or "available" in low and low.startswith("available"):
+        if low.startswith("доступны обновления") or low.startswith("available"):
             continue
         p = parse_upgrade_line(s)
         if p:
@@ -606,17 +624,17 @@ class App(ctk.CTk):
     def _menu_colors(self):
         if self.theme == "dark":
             return "#2b2b2b", "#e0e0e0"
-        return "#f0f0f0", "#1a1a1a"
+        return "#ffffff", "#111827"
 
     def _build_menubar(self):
         bg, fg = self._menu_colors()
         common = dict(
             tearoff=0, bg=bg, fg=fg,
-            activebackground="#1f6aa5", activeforeground="#ffffff",
+            activebackground="#2563eb", activeforeground="#ffffff",
             borderwidth=0,
         )
         menubar = tk.Menu(self, bg=bg, fg=fg,
-                          activebackground="#1f6aa5", activeforeground="#ffffff",
+                          activebackground="#2563eb", activeforeground="#ffffff",
                           borderwidth=0)
 
         file_menu = tk.Menu(menubar, **common)
@@ -698,7 +716,7 @@ class App(ctk.CTk):
             latest = saved_update.get("version", "")
             self.btn_app_update.configure(
                 text=self.T["status_app_available"].format(version=latest),
-                fg_color=ACCENT, hover_color=ACCENT_HOVER,
+                fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ACCENT_TEXT,
             )
         self.refresh("updates")
 
@@ -713,34 +731,39 @@ class App(ctk.CTk):
         toolbar = ctk.CTkFrame(self, fg_color="transparent")
         toolbar.pack(fill="x", padx=20, pady=(12, 8))
 
-        self.btn_refresh = ctk.CTkButton(toolbar, text=self.T["btn_check"],
-                                          command=self.refresh_current,
-                                          fg_color=ACCENT, hover_color=ACCENT_HOVER,
-                                          height=36, corner_radius=10,
-                                          font=("Segoe UI", 13, "bold"))
+        # Primary action button — white text on blue, always readable.
+        self.btn_refresh = ctk.CTkButton(
+            toolbar, text=self.T["btn_check"], command=self.refresh_current,
+            fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ACCENT_TEXT,
+            height=36, corner_radius=10, font=("Segoe UI", 13, "bold"),
+        )
         self.btn_refresh.pack(side="left", padx=(0, 8))
 
-        self.btn_all_update = ctk.CTkButton(toolbar, text=self.T["btn_update_all"],
-                                             command=self.update_all,
-                                             fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
-                                             text_color=TEXT,
-                                             height=36, corner_radius=10,
-                                             font=("Segoe UI", 13))
+        # Secondary buttons — neutral background, adaptive text color.
+        self.btn_all_update = ctk.CTkButton(
+            toolbar, text=self.T["btn_update_all"], command=self.update_all,
+            fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
+            text_color=BTN_SECONDARY_TEXT,
+            height=36, corner_radius=10, font=("Segoe UI", 13),
+        )
         self.btn_all_update.pack(side="left", padx=(0, 8))
 
-        self.btn_sel_update = ctk.CTkButton(toolbar, text=self.T["btn_update_selected"],
-                                             command=self.update_selected,
-                                             fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
-                                             text_color=TEXT,
-                                             height=36, corner_radius=10,
-                                             font=("Segoe UI", 13))
+        self.btn_sel_update = ctk.CTkButton(
+            toolbar, text=self.T["btn_update_selected"], command=self.update_selected,
+            fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
+            text_color=BTN_SECONDARY_TEXT,
+            height=36, corner_radius=10, font=("Segoe UI", 13),
+        )
         self.btn_sel_update.pack(side="left")
 
+        # Tabs — neutral "chip" style, no blue selected state.
         self.tabview = ctk.CTkTabview(
             self, fg_color="transparent",
-            segmented_button_fg_color=BTN_SECONDARY,
-            segmented_button_selected_color=ACCENT,
-            segmented_button_selected_hover_color=ACCENT_HOVER,
+            segmented_button_fg_color=TABVIEW_BG,
+            segmented_button_selected_color=TABVIEW_SELECTED,
+            segmented_button_selected_hover_color=TABVIEW_SELECTED_HOVER,
+            segmented_button_unselected_color=TABVIEW_BG,
+            segmented_button_unselected_hover_color=TABVIEW_UNSELECTED_HOVER,
             text_color=TEXT,
             command=self._on_tab_change,
         )
@@ -761,7 +784,7 @@ class App(ctk.CTk):
         self.btn_app_update = ctk.CTkButton(
             bottom, text=f"v{APP_VERSION}", command=self._on_app_update_click,
             fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
-            text_color=TEXT, height=28, width=160, corner_radius=8,
+            text_color=BTN_SECONDARY_TEXT, height=28, width=160, corner_radius=8,
             font=("Segoe UI", 12),
         )
         self.btn_app_update.pack(side="right")
@@ -1009,7 +1032,11 @@ class App(ctk.CTk):
     def _apply_app_update_info(self, info, manual):
         self.btn_app_update.configure(state="normal")
         if "error" in info:
-            self.btn_app_update.configure(text=f"v{APP_VERSION}", fg_color=BTN_SECONDARY)
+            self.btn_app_update.configure(
+                text=f"v{APP_VERSION}",
+                fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
+                text_color=BTN_SECONDARY_TEXT,
+            )
             if manual:
                 messagebox.showwarning(self.T["about_title"],
                                         self.T["dlg_self_update_failed"].format(msg=info["error"]),
@@ -1020,7 +1047,7 @@ class App(ctk.CTk):
             self._available_update = info
             self.btn_app_update.configure(
                 text=self.T["status_app_available"].format(version=latest),
-                fg_color=ACCENT, hover_color=ACCENT_HOVER,
+                fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ACCENT_TEXT,
             )
             if manual:
                 messagebox.showinfo(
@@ -1032,7 +1059,8 @@ class App(ctk.CTk):
             self._available_update = None
             self.btn_app_update.configure(
                 text=self.T["status_app_latest"].format(version=APP_VERSION),
-                fg_color=BTN_SECONDARY,
+                fg_color=BTN_SECONDARY, hover_color=BTN_SECONDARY_HOVER,
+                text_color=BTN_SECONDARY_TEXT,
             )
             if manual:
                 messagebox.showinfo(
